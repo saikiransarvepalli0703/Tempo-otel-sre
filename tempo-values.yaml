@@ -1,0 +1,41 @@
+replicas: 1
+
+persistence:
+  enabled: false
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128mi
+  limits:
+    cpu: 500m
+    memory: 512mi
+
+tempo:
+  retention: 2h
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: "0.0.0.0:4317"
+        http:
+          endpoint: "0.0.0.0:4318"
+  storage:
+    trace:
+      backend: local
+      local:
+        path: /var/tempo/traces
+      wal:
+        path: /var/tempo/wal
+
+service:
+  type: ClusterIP
+  port: 3200
+
+# Set this to false to fix the CRD error
+tempoQuery:
+  enabled: true
+
+# Set this to false to fix the CRD error
+serviceMonitor:
+  enabled: true
