@@ -5,20 +5,6 @@ replicaCount: 1
 image:
   repository: otel/opentelemetry-collector-k8s
 
-presets:
-  logsCollection:
-    enabled: true
-  hostMetrics:
-    enabled: true
-  kubeletMetrics:
-    enabled: true
-  clusterMetrics:
-    enabled: true
-  kubernetesEvents:
-    enabled: true
-  kubernetesAttributes:
-    enabled: true
-
 resources:
   requests:
     cpu: 200m
@@ -50,7 +36,7 @@ config:
     debug:
       verbosity: basic
 
-    otlp/tempo:
+    otlp_grpc/tempo:
       endpoint: tempo.monitoring.svc.cluster.local:4317
       tls:
         insecure: true
@@ -60,4 +46,4 @@ config:
       traces:
         receivers: [otlp]
         processors: [memory_limiter, batch]
-        exporters: [otlp/tempo, debug]
+        exporters: [otlp_grpc/tempo, debug]
