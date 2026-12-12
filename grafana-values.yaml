@@ -1,0 +1,54 @@
+
+replicas: 1
+
+adminUser: admin
+adminPassword: admin123
+
+persistence:
+  enabled: false
+
+# Tempo datasource
+datasources:
+  datasources.yaml:
+    apiVersion: 1
+    datasources:
+      - name: Tempo
+        type: tempo
+        url: http://tempo.monitoring.svc.cluster.local:3200
+        access: proxy
+        isDefault: true
+        editable: true
+
+# Liveness probe
+# Checks whether Grafana is alive.
+# Restarts the container if Grafana becomes unhealthy.
+livenessProbe:
+  httpGet:
+    path: /api/health
+    port: 3000
+  initialDelaySeconds: 90
+  timeoutSeconds: 5
+  failureThreshold: 3
+  periodSeconds: 10
+  successThreshold: 1
+
+# Readiness probe
+# Checks whether Grafana is ready to receive requests.
+readinessProbe:
+  httpGet:
+    path: /api/health
+    port: 3000
+  initialDelaySeconds: 30
+  timeoutSeconds: 5
+  failureThreshold: 3
+  periodSeconds: 10
+  successThreshold: 1
+
+# CPU and memory allocation
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
